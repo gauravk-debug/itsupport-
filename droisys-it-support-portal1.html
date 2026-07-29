@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Support — Droisys Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10242E;
+  --ink-soft:#41606E;
+  --ink-faint:#7B95A0;
+  --teal:#0E7490;
+  --teal-deep:#0A4F63;
+  --teal-wash:#E8F2F5;
+  --paper:#F7F9FA;
+  --white:#FFFFFF;
+  --rule:#D8E1E5;
+  --amber:#8A4B09;
+  --amber-wash:#FDF4E7;
+  --red:#9A1B3C;
+  --red-wash:#FCEEF1;
+
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--paper);
+  font-size:15px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  background:var(--teal-deep);
+  color:var(--white);
+  padding:0;
+}
+.masthead-inner{
+  max-width:1180px;margin:0 auto;padding:26px 28px 30px;
+}
+.wordmark{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:.22em;
+  color:var(--white);
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#8FC4D3;
+  margin-top:14px;
+}
+.masthead h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(32px,5.2vw,50px);
+  letter-spacing:-.025em;
+  line-height:1.04;
+  margin-top:8px;
+}
+.masthead .lede{
+  margin-top:12px;
+  font-size:16px;
+  color:#C6DEE6;
+  max-width:52ch;
+}
+
+/* ---------- status strip ---------- */
+.status{
+  background:var(--white);
+  border-bottom:1px solid var(--rule);
+}
+.status-inner{
+  max-width:1180px;margin:0 auto;padding:13px 28px;
+  display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#1F9D55;flex:none;transform:translateY(-2px);
+}
+.status-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+.status-text{font-weight:500;font-size:14px}
+.status-meta{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);
+  margin-left:auto;
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,249,250,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:0 28px;
+  display:flex;gap:2px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav a{
+  font-family:var(--display);
+  font-weight:600;font-size:12.5px;letter-spacing:.03em;
+  color:var(--ink-soft);text-decoration:none;
+  padding:15px 13px;white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.nav a:hover{color:var(--teal)}
+.nav a.active{color:var(--teal-deep);border-bottom-color:var(--teal)}
+.nav a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+section{padding-top:56px}
+.sec-head{
+  display:flex;align-items:baseline;gap:14px;
+  padding-bottom:10px;margin-bottom:26px;
+  border-bottom:2px solid var(--ink);
+}
+.sec-head h2{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(21px,3vw,27px);letter-spacing:-.02em;
+}
+.sec-head .tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);margin-left:auto;
+  white-space:nowrap;
+}
+h3{
+  font-family:var(--display);font-weight:600;
+  font-size:17px;letter-spacing:-.01em;margin:30px 0 10px;
+}
+h4{
+  font-family:var(--display);font-weight:600;font-size:14.5px;
+  margin:20px 0 7px;
+}
+p{margin-bottom:13px;max-width:76ch}
+a{color:var(--teal-deep)}
+strong{font-weight:600}
+
+/* ---------- triage router (signature) ---------- */
+.router{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--rule);border:1px solid var(--rule);
+  margin-top:34px;
+}
+.route{
+  background:var(--white);padding:22px 20px 20px;
+  display:flex;flex-direction:column;
+  text-decoration:none;color:inherit;
+  transition:background .15s;
+}
+.route:hover{background:var(--teal-wash)}
+.route:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.route-q{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:9px;
+}
+.route-t{
+  font-family:var(--display);font-weight:700;font-size:19px;
+  letter-spacing:-.02em;line-height:1.2;margin-bottom:7px;
+}
+.route-d{font-size:13.5px;color:var(--ink-soft);line-height:1.5;flex:1}
+.route-p{margin-top:15px}
+@media (max-width:760px){.router{grid-template-columns:1fr}}
+
+/* ---------- path chip (signature) ---------- */
+.path{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:12.5px;font-weight:500;
+  background:var(--teal-wash);color:var(--teal-deep);
+  border-left:2px solid var(--teal);
+  padding:5px 9px;line-height:1.5;
+}
+.path i{color:var(--teal);font-style:normal;opacity:.6}
+.lit{
+  font-family:var(--mono);font-size:.9em;
+  background:var(--teal-wash);color:var(--teal-deep);
+  padding:1px 5px;border-radius:2px;font-weight:500;
+}
+
+/* ---------- placeholder ---------- */
+.ph{
+  font-family:var(--mono);font-size:.88em;font-weight:500;
+  background:#FFF4CC;color:#6B4A00;
+  border-bottom:1px dashed #C79A00;
+  padding:1px 5px;
+}
+
+/* ---------- steps ---------- */
+ol.steps{list-style:none;counter-reset:s;margin:18px 0 0}
+ol.steps>li{
+  counter-increment:s;position:relative;
+  padding:0 0 20px 46px;
+  border-left:1px solid var(--rule);
+  margin-left:14px;
+}
+ol.steps>li:last-child{border-left-color:transparent;padding-bottom:4px}
+ol.steps>li::before{
+  content:counter(s);
+  position:absolute;left:-14px;top:0;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--teal-deep);color:var(--white);
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+ol.steps>li .st{
+  font-family:var(--display);font-weight:600;font-size:15px;
+  display:block;margin-bottom:4px;padding-top:3px;
+}
+ol.steps>li p{margin:6px 0 0;font-size:14px}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:18px 0 6px;border:1px solid var(--rule);background:var(--white)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:480px}
+th{
+  background:var(--teal-deep);color:var(--white);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;font-weight:600;
+  text-align:left;padding:11px 14px;
+}
+td{padding:11px 14px;border-top:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFCFD}
+td:first-child{font-weight:600}
+
+/* ---------- notes ---------- */
+.note{
+  border-left:3px solid var(--teal);
+  background:var(--white);
+  padding:15px 18px;margin:20px 0;
+}
+.note.warn{border-left-color:#C77A0A;background:var(--amber-wash)}
+.note.crit{border-left-color:var(--red);background:var(--red-wash)}
+.note-t{
+  font-family:var(--display);font-weight:700;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal-deep);margin-bottom:6px;
+}
+.note.warn .note-t{color:var(--amber)}
+.note.crit .note-t{color:var(--red)}
+.note p:last-child{margin-bottom:0}
+.note p{font-size:14px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--display);font-weight:600;font-size:14px;
+  background:var(--teal);color:var(--white);
+  padding:12px 20px;text-decoration:none;
+  border:1px solid var(--teal);
+  transition:background .15s;
+}
+.btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--teal-deep);border-color:var(--rule)}
+.btn.ghost:hover{background:var(--teal-wash);border-color:var(--teal)}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
+
+/* ---------- accordion + filter ---------- */
+.filter{
+  display:flex;gap:10px;align-items:center;
+  margin:18px 0 20px;flex-wrap:wrap;
+}
+.filter input{
+  flex:1;min-width:220px;
+  font-family:var(--body);font-size:14px;
+  padding:11px 14px;
+  border:1px solid var(--rule);background:var(--white);color:var(--ink);
+}
+.filter input:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:var(--teal)}
+.filter-count{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint)}
+
+details.guide{
+  background:var(--white);border:1px solid var(--rule);
+  margin-bottom:7px;
+}
+details.guide[hidden]{display:none}
+details.guide>summary{
+  cursor:pointer;list-style:none;
+  padding:14px 18px;
+  font-family:var(--display);font-weight:600;font-size:15px;
+  display:flex;align-items:center;gap:12px;
+}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+details.guide>summary::before{
+  content:'+';
+  font-family:var(--mono);font-size:17px;font-weight:400;
+  color:var(--teal);width:14px;flex:none;
+}
+details.guide[open]>summary::before{content:'\2013'}
+details.guide[open]>summary{border-bottom:1px solid var(--rule)}
+.guide-body{padding:16px 18px 20px}
+.guide-body>*:first-child{margin-top:0}
+.guide-body ol:not(.steps),.guide-body ul{margin:10px 0 12px 20px}
+.guide-body li{margin-bottom:5px;font-size:14px}
+.route-to{
+  font-family:var(--mono);font-size:12px;
+  color:var(--ink-soft);border-top:1px dashed var(--rule);
+  margin-top:14px;padding-top:11px;
+}
+
+/* ---------- generic lists ---------- */
+ul.plain{list-style:none;margin:14px 0}
+ul.plain li{
+  position:relative;padding-left:19px;margin-bottom:9px;
+  font-size:14.5px;max-width:76ch;
+}
+ul.plain li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:7px;height:1px;background:var(--teal);
+}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--ink);color:#93AEBA;
+  padding:30px 28px;font-size:12.5px;
+}
+.foot-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;
+}
+footer .doc{font-family:var(--mono);font-size:11.5px}
+footer strong{color:var(--white)}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="wordmark">DROISYS</div>
+    <div class="eyebrow">Information Technology &middot; Employee Self-Service</div>
+    <h1>IT Support</h1>
+    <p class="lede">Raise a ticket, request equipment, and fix common problems — everything runs through the Keka Employee Portal.</p>
+  </div>
+</header>
+
+<div class="status">
+  <div class="status-inner">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="status-label">Service status</span>
+    <span class="status-text">All systems operational</span>
+    <span class="status-meta">Updated <span class="ph">[[date]]</span></span>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav-inner">
+    <a href="#start">Start here</a>
+    <a href="#ticket">Raise a ticket</a>
+    <a href="#asset">Request an asset</a>
+    <a href="#guides">How-to guides</a>
+    <a href="#joiner">Joining &amp; leaving</a>
+    <a href="#policies">Policies</a>
+    <a href="#contacts">Contacts</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ START HERE ============ -->
+<section id="start">
+  <div class="sec-head">
+    <h2>Start here</h2>
+    <span class="tag">Pick your route</span>
+  </div>
+
+  <div class="router">
+    <a class="route" href="#ticket">
+      <div class="route-q">Something is broken</div>
+      <div class="route-t">Raise a support ticket</div>
+      <div class="route-d">Login and access problems, software faults, system setup, website access — anything not working.</div>
+      <div class="route-p"><span class="path">Me <i>&rsaquo;</i> Helpdesk <i>&rsaquo;</i> My Tickets</span></div>
+    </a>
+    <a class="route" href="#asset">
+      <div class="route-q">I need equipment</div>
+      <div class="route-t">Request an asset</div>
+      <div class="route-d">Additional hardware beyond what's already assigned to you. Goes to your reporting manager for approval.</div>
+      <div class="route-p"><span class="path">Profile <i>&rsaquo;</i> Assets <i>&rsaquo;</i> Asset requests</span></div>
+    </a>
+    <a class="route" href="#guides">
+      <div class="route-q">I want to try first</div>
+      <div class="route-t">Fix it yourself</div>
+      <div class="route-d">Password resets, Wi-Fi, VPN, printers, slow laptops. Most common issues are covered.</div>
+      <div class="route-p"><span class="path">No ticket needed</span></div>
+    </a>
+  </div>
+
+  <h3>Everything goes through Keka</h3>
+  <p>A ticket gets logged, routed to whoever is available, and tracked with a reference you can follow. Direct messages to individual IT staff don't get tracked, and they get lost when someone is on leave.</p>
+
+  <div class="btn-row">
+    <a class="btn" href="https://droisys.keka.com/#/home/dashboard">Open Keka Portal</a>
+    <a class="btn ghost" href="mailto:sysadmin@droisys.com">Email sysadmin@droisys.com</a>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Channel</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Keka Helpdesk</td><td><span class="lit">droisys.keka.com</span> — all support issues and queries. This is the primary channel.</td></tr>
+        <tr><td>sysadmin@droisys.com</td><td>If you can't sign in to Keka at all, or to escalate a ticket with no response.</td></tr>
+        <tr><td>Phone</td><td><span class="ph">[[IT phone / extension]]</span> — business-critical outage only.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note crit">
+    <div class="note-t">Business-critical outage</div>
+    <p>Raise the ticket <strong>and</strong> notify the IT team directly so it can be prioritised. Don't rely on the queue alone.</p>
+  </div>
+
+  <h3>What to include when you report something</h3>
+  <ul class="plain">
+    <li>What you were trying to do when it broke</li>
+    <li>The exact error message — a screenshot is best, attach it with the paperclip icon</li>
+    <li>When it started, and whether it's constant or intermittent</li>
+    <li>Your asset or device name</li>
+    <li>Your location and site</li>
+    <li>What you already tried</li>
+  </ul>
+
+  <div class="note warn">
+    <div class="note-t">Never send your password</div>
+    <p>Don't put passwords in a ticket description, an email, or a chat message. IT will never ask you for your password.</p>
+  </div>
+</section>
+
+<!-- ============ TICKET ============ -->
+<section id="ticket">
+  <div class="sec-head">
+    <h2>Raise a support ticket</h2>
+    <span class="tag">8 steps</span>
+  </div>
+
+  <p>Use this for any IT issue or query — login and access problems, software faults, system setup, or website access.</p>
+
+  <div class="note">
+    <div class="note-t">Can't sign in to Keka?</div>
+    <p>Email <a href="mailto:sysadmin@droisys.com">sysadmin@droisys.com</a> directly. You can't raise a ticket without portal access.</p>
+  </div>
+
+  <ol class="steps">
+    <li><span class="st">Open the Keka Portal</span>
+      <p>Go to <span class="lit">droisys.keka.com/#/home/dashboard</span> and sign in with your Droisys credentials.</p></li>
+    <li><span class="st">Click "Me" on the left-hand menu</span>
+      <p>The Me section holds all your personal and self-service options.</p></li>
+    <li><span class="st">Select Helpdesk &rsaquo; My Tickets</span>
+      <p>Hover over <strong>Helpdesk</strong>, then choose <strong>My Tickets</strong> from the sub-menu.</p>
+      <p><span class="path">Me <i>&rsaquo;</i> Helpdesk <i>&rsaquo;</i> My Tickets</span></p></li>
+    <li><span class="st">Click "+ New Ticket"</span>
+      <p>This opens the <strong>Raise a ticket</strong> window.</p></li>
+    <li><span class="st">Select your category</span>
+      <p>Hover over a category to reveal its sub-categories. <strong>Always pick a sub-category</strong> — it routes your ticket to the right team faster.</p></li>
+    <li><span class="st">Give the ticket a title</span>
+      <p>Mandatory field. Short and specific. <em>"Unable to log in to VPN from Noida office"</em> beats <em>"Not working"</em>.</p></li>
+    <li><span class="st">Describe the issue and click "Raise ticket"</span>
+      <p>It then appears under <strong>Open Tickets</strong> in Helpdesk &rsaquo; My Tickets.</p></li>
+    <li><span class="st">Track it</span>
+      <p>Double-click any open ticket under <strong>My Tickets</strong> to see current status, comments from IT, and the full activity history.</p></li>
+  </ol>
+
+  <h3>Which sub-category do I pick?</h3>
+  <p>Under <strong>IT &amp; Networks : Software Support</strong>:</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Sub-category</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Login Issues</td><td>Can't sign in, account locked, password problems, MFA issues</td></tr>
+        <tr><td>System Setup</td><td>New device setup, configuration, software install, peripheral setup</td></tr>
+        <tr><td>Website Access</td><td>Can't reach a site or internal application, blocked URL</td></tr>
+        <tr><td>Other</td><td>Only when none of the above genuinely applies</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Good practice</h3>
+  <ul class="plain">
+    <li><strong>One ticket per issue.</strong> Don't combine unrelated problems into a single ticket.</li>
+    <li><strong>Don't raise duplicates.</strong> Comment on the existing ticket instead — it keeps the history together.</li>
+    <li><strong>Never include passwords</strong> in a ticket description.</li>
+    <li><strong>Respond promptly</strong> when IT asks for more information, or the ticket may be closed as inactive.</li>
+  </ul>
+
+  <h3>Escalation path</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Level</th><th>Escalate to</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Level 1</td><td>Ticket comment thread in Keka</td><td>First point of contact for all updates</td></tr>
+        <tr><td>Level 2</td><td>sysadmin@droisys.com</td><td>No response within the expected timeframe</td></tr>
+        <tr><td>Level 3</td><td>IT Infrastructure &amp; Security lead — <span class="ph">[[name / email]]</span></td><td>Business-critical impact, or unresolved escalation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ ASSET ============ -->
+<section id="asset">
+  <div class="sec-head">
+    <h2>Request an asset</h2>
+    <span class="tag">10 steps</span>
+  </div>
+
+  <p>Use this to request additional IT hardware or equipment <strong>beyond the assets already assigned to you</strong>. Requests route to your reporting manager for approval before IT allocates anything.</p>
+
+  <div class="note">
+    <div class="note-t">Check your assigned assets first</div>
+    <p>Open the <strong>Assigned assets</strong> tab before requesting. If an item is listed there but you no longer physically have it, <a href="#ticket">raise a support ticket</a> — not a new asset request.</p>
+  </div>
+
+  <ol class="steps">
+    <li><span class="st">Open the Keka Portal</span>
+      <p>Go to <span class="lit">droisys.keka.com/#/home/dashboard</span> and sign in.</p></li>
+    <li><span class="st">Open your profile</span>
+      <p>Click your profile picture in the upper-right corner, then select <strong>Profile</strong>.</p></li>
+    <li><span class="st">Go to the ASSETS tab</span>
+      <p>Select <strong>ASSETS</strong> from the profile tab bar.</p></li>
+    <li><span class="st">Open "Asset requests"</span>
+      <p>Switch from <strong>Assigned assets</strong> to the <strong>Asset requests</strong> tab.</p>
+      <p><span class="path">Profile <i>&rsaquo;</i> Assets <i>&rsaquo;</i> Asset requests</span></p></li>
+    <li><span class="st">Click "+ Asset Request"</span>
+      <p>The button sits at the top-right of the Asset requests page.</p></li>
+    <li><span class="st">Select "New request"</span>
+      <p>Choose <strong>New request</strong> from the dropdown.</p></li>
+    <li><span class="st">Complete the form and submit</span>
+      <p>Enter the asset you need — laptop, keyboard, monitor, docking station — and describe your requirement in detail. Include technical specifications so IT can select the right product.</p></li>
+    <li><span class="st">Your request goes to your reporting manager</span>
+      <p>It appears under <strong>Asset requests</strong> with status <strong>Pending</strong>. You can track it on the same screen.</p></li>
+    <li><span class="st">Asset is handed over after approval</span>
+      <p>Subject to availability. If the item isn't in stock, IT will procure it and update you on the expected timeline.</p></li>
+    <li><span class="st">Acknowledge the Asset Assignment Email</span>
+      <p>This acknowledgement is the formal record of custody for the asset register. It isn't optional.</p></li>
+  </ol>
+
+  <h3>Write a strong justification</h3>
+  <p>State three things: the <strong>business reason</strong> you need it, the <strong>specification</strong> you need, and the <strong>date</strong> by which you need it. Requests without a clear business justification are likely to be returned or declined by your reporting manager.</p>
+
+  <h3>Request status at a glance</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Status</th><th>What it means</th><th>What you should do</th></tr></thead>
+      <tbody>
+        <tr><td>Pending</td><td>Awaiting reporting manager approval</td><td>No action — follow up with your manager if urgent</td></tr>
+        <tr><td>Approved</td><td>Manager approved; with IT for fulfilment</td><td>Wait for handover, subject to availability</td></tr>
+        <tr><td>Rejected</td><td>Manager declined the request</td><td>Discuss with your manager before re-submitting</td></tr>
+        <tr><td>Assigned</td><td>Asset handed over and recorded</td><td>Acknowledge the Asset Assignment Email</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn">
+    <div class="note-t">Your responsibility</div>
+    <p>Any asset assigned to you remains the property of Droisys Inc. You are responsible for its safe custody and appropriate use, and for returning it on exit or on request. <strong>Report loss, theft, or damage immediately by raising a support ticket.</strong></p>
+  </div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section id="guides">
+  <div class="sec-head">
+    <h2>How-to guides</h2>
+    <span class="tag">Try these first</span>
+  </div>
+
+  <p>Most common issues are covered here, and you'll be working again faster than raising a ticket. If none of it helps, raise a ticket under the closest sub-category.</p>
+
+  <div class="filter">
+    <input type="search" id="gfilter" placeholder="Filter guides — try &quot;password&quot;, &quot;wifi&quot;, &quot;slow&quot;" aria-label="Filter guides">
+    <span class="filter-count" id="gcount"></span>
+  </div>
+
+  <div id="glist">
+
+    <details class="guide">
+      <summary>Reset your password</summary>
+      <div class="guide-body">
+        <p><span class="ph">[[Fill in your actual method — Keka self-service, Workspace, or AD.]]</span></p>
+        <ol>
+          <li>Go to <span class="ph">[[password reset URL]]</span>.</li>
+          <li>Enter your Droisys email address.</li>
+          <li>Complete MFA verification.</li>
+          <li>Set a new password: minimum <span class="ph">[[12]]</span> characters, upper and lower case, a number, a symbol, and not one of your last <span class="ph">[[5]]</span>.</li>
+          <li><strong>Then sign out and back in on your phone, Outlook, and every other device.</strong></li>
+        </ol>
+        <p>That last step matters: repeated failed logins from a cached old password are the most common reason an account re-locks within minutes of a reset.</p>
+        <p><strong>Locked out entirely?</strong> Email <a href="mailto:sysadmin@droisys.com">sysadmin@droisys.com</a>. Be ready to verify your identity with <span class="ph">[[employee ID / manager name]]</span>.</p>
+        <div class="route-to">Ticket route &rsaquo; IT &amp; Networks : Software Support &rsaquo; Login Issues</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Connect to office Wi-Fi</summary>
+      <div class="guide-body">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Site</th><th>Network name (SSID)</th><th>Auth method</th></tr></thead>
+            <tbody>
+              <tr><td>Noida</td><td><span class="ph">[[SSID]]</span></td><td><span class="ph">[[method]]</span></td></tr>
+              <tr><td>Ahmedabad</td><td><span class="ph">[[SSID]]</span></td><td><span class="ph">[[method]]</span></td></tr>
+              <tr><td>Nagpur</td><td><span class="ph">[[SSID]]</span></td><td><span class="ph">[[method]]</span></td></tr>
+              <tr><td>Fremont</td><td><span class="ph">[[SSID]]</span></td><td><span class="ph">[[method]]</span></td></tr>
+              <tr><td>Las Vegas</td><td><span class="ph">[[SSID]]</span></td><td><span class="ph">[[method]]</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Guest Wi-Fi is <span class="ph">[[Guest SSID]]</span> — the password rotates, ask reception. Guest has no access to internal systems, so don't use it for work.</p>
+        <h4>Not connecting</h4>
+        <ol>
+          <li>Forget the network and rejoin.</li>
+          <li>Confirm you're using your full email address as the username.</li>
+          <li>Check whether people near you are also affected. If they are, it isn't your device — raise a ticket.</li>
+        </ol>
+        <div class="route-to">Ticket route &rsaquo; System Setup</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Set up and use VPN</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Install <span class="ph">[[VPN client name]]</span> from <span class="ph">[[link or software portal]]</span>.</li>
+          <li>Gateway address: <span class="ph">[[gateway]]</span></li>
+          <li>Sign in with your Droisys credentials and approve the MFA prompt.</li>
+          <li>Confirm connectivity by opening <span class="ph">[[an internal-only resource]]</span>.</li>
+        </ol>
+        <h4>Common problems</h4>
+        <ul>
+          <li><strong>Connects then drops</strong> — usually home Wi-Fi instability. Test on a mobile hotspot to confirm.</li>
+          <li><strong>Won't connect from a hotel or public network</strong> — some networks block VPN ports. Use a mobile hotspot.</li>
+          <li><strong>Slow over VPN</strong> — don't stream or run backups over the tunnel.</li>
+          <li><strong>MFA prompt never arrives</strong> — check your phone's notification permissions for the authenticator app.</li>
+        </ul>
+        <div class="route-to">Ticket route &rsaquo; System Setup for setup problems, Login Issues for authentication failures</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Add a printer</summary>
+      <div class="guide-body">
+        <h4>Windows</h4>
+        <ol>
+          <li>Settings &rsaquo; Bluetooth &amp; devices &rsaquo; Printers &amp; scanners &rsaquo; Add device.</li>
+          <li>If it doesn't appear: "Add manually" &rsaquo; "Select a shared printer by name" &rsaquo; <span class="lit">\\<span class="ph">[[print server]]</span>\<span class="ph">[[printer name]]</span></span></li>
+          <li>Accept the driver install prompt.</li>
+        </ol>
+        <h4>macOS</h4>
+        <p>System Settings &rsaquo; Printers &amp; Scanners &rsaquo; Add &rsaquo; select from the list, or add by IP using <span class="ph">[[printer IP]]</span>.</p>
+        <p>Printer list by site: <span class="ph">[[table of printer names, locations, IPs per site]]</span></p>
+        <h4>Can't print?</h4>
+        <p>Check the printer's own display for an error or paper jam, remove and re-add the printer, restart your machine — then raise a ticket.</p>
+        <div class="route-to">Ticket route &rsaquo; System Setup</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Email and Google Workspace</summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>Mobile setup</strong> — install Gmail and sign in with your Droisys account. Company devices need <span class="ph">[[MDM enrolment]]</span> first.</li>
+          <li><strong>Shared mailbox or delegate access</strong> — raise a ticket with the mailbox name and who needs access. Manager approval required.</li>
+          <li><strong>Drive storage full</strong> — empty Drive trash first, it still counts toward your quota, then check Google's storage manager for large files.</li>
+          <li><strong>Meet recording</strong> — <span class="ph">[[note whether enabled and any consent requirement]]</span></li>
+          <li><strong>Out of office</strong> — Gmail &rsaquo; Settings &rsaquo; Vacation responder. Name an internal contact for handover.</li>
+        </ul>
+        <div class="route-to">Ticket route &rsaquo; System Setup</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Request software</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Raise a Keka ticket under <strong>System Setup</strong> with the exact application name, version, and business justification.</li>
+          <li>Licence cost and manager approval are checked before install.</li>
+        </ol>
+        <p><strong>Don't install software yourself.</strong> Unapproved software is a security and licensing risk, and admin rights are restricted on company machines by design — not by oversight.</p>
+        <p>Approved standard software list: <span class="ph">[[link or list]]</span></p>
+        <div class="route-to">Ticket route &rsaquo; System Setup</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Your laptop is slow</summary>
+      <div class="guide-body">
+        <p>Work through these in order before raising a ticket.</p>
+        <ol>
+          <li><strong>Full restart</strong> — a proper shutdown, not just closing the lid. Uptime measured in weeks is a very common cause.</li>
+          <li>Check <strong>Task Manager</strong> (Windows) or <strong>Activity Monitor</strong> (macOS) for a process eating CPU or memory.</li>
+          <li>Close unused browser tabs — usually the single biggest memory consumer.</li>
+          <li>Check <strong>free disk space</strong>. Below 10% free slows the entire machine.</li>
+          <li>Install pending OS updates and reboot.</li>
+        </ol>
+        <p>Still slow? Raise a ticket and include what you found in Task Manager.</p>
+        <div class="route-to">Ticket route &rsaquo; System Setup</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Video calls — audio or video not working</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Check the correct device is selected <strong>inside the app's own settings</strong>, not just in the OS.</li>
+          <li>Check OS privacy permissions for camera and microphone for that app.</li>
+          <li>Close other apps that may be holding the camera.</li>
+          <li>Test at <span class="ph">[[Meet hardware test link]]</span> to isolate app versus device.</li>
+          <li>If you're using a dock, plug the headset directly into the laptop to rule out the dock.</li>
+        </ol>
+        <div class="route-to">Ticket route &rsaquo; System Setup</div>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Report something suspicious — phishing, malware, lost device</summary>
+      <div class="guide-body">
+        <div class="note crit">
+          <div class="note-t">Act now, don't wait for the queue</div>
+          <p>Speed matters far more than certainty here.</p>
+        </div>
+        <ol>
+          <li><strong>Stop using the device</strong> if you suspect malware. Disconnect from Wi-Fi.</li>
+          <li><strong>Don't delete the suspicious email.</strong> IT needs it to investigate.</li>
+          <li>Email <a href="mailto:sysadmin@droisys.com">sysadmin@droisys.com</a>, call <span class="ph">[[IT phone]]</span>, and raise a Keka ticket.</li>
+          <li><strong>If you entered your password anywhere suspicious</strong>, change it immediately from a different, known-good device.</li>
+        </ol>
+        <p>Reporting something that turns out to be harmless is always the right call. Nobody is ever in trouble for reporting.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ============ JOINER ============ -->
+<section id="joiner">
+  <div class="sec-head">
+    <h2>Joining &amp; leaving</h2>
+    <span class="tag">Separate process</span>
+  </div>
+
+  <p>New joiner equipment and exit returns are handled by the onboarding and offboarding processes — <strong>not</strong> by the standard asset request procedure. Raise a ticket only if something is missing.</p>
+
+  <h3>New joiner — before day one</h3>
+  <p>Raised by <span class="ph">[[HR / hiring manager]]</span> at least <span class="ph">[[5]]</span> working days ahead so IT can prepare the device.</p>
+  <ul class="plain">
+    <li>Keka and Droisys account created, licence assigned</li>
+    <li>Email, Drive, and Calendar provisioned</li>
+    <li>Laptop imaged, encrypted, endpoint security agent installed</li>
+    <li>MFA enrolment prepared</li>
+    <li>Asset tagged and recorded in Keka</li>
+    <li>Group and shared-drive access per role</li>
+    <li>VPN account created</li>
+  </ul>
+
+  <h3>New joiner — day one</h3>
+  <ol class="steps">
+    <li><span class="st">Collect your laptop and sign the asset acknowledgement</span></li>
+    <li><span class="st">Sign in and set your permanent password</span></li>
+    <li><span class="st">Enrol in MFA on your phone</span></li>
+    <li><span class="st">Sign in to Keka and check your Assigned assets tab is accurate</span>
+      <p><span class="lit">droisys.keka.com</span></p></li>
+    <li><span class="st">Connect to office Wi-Fi</span></li>
+    <li><span class="st">Set up your VPN client</span></li>
+    <li><span class="st">Complete security awareness training</span>
+      <p><span class="ph">[[link]]</span></p></li>
+    <li><span class="st">Read the Acceptable Use Policy</span></li>
+  </ol>
+  <p>Anything missing on day one? Raise a Keka ticket and flag it as urgent in the description.</p>
+
+  <h3>Exit — before you hand over your laptop</h3>
+  <ul class="plain">
+    <li>Transfer ownership of Drive files and shared docs to your manager</li>
+    <li>Hand over shared credentials to your manager — never informally to a colleague</li>
+    <li>Return laptop, charger, docking station, monitor, headset, mouse, and access card</li>
+    <li>Sign the asset return form so the asset register can be closed out</li>
+    <li>Confirm your Keka <strong>Assigned assets</strong> tab is cleared</li>
+  </ul>
+  <p>Your account is disabled on your last working day, and data is retained per the Backup &amp; Data Retention Policy. Remove personal files before handover — company devices are wiped after return.</p>
+</section>
+
+<!-- ============ POLICIES ============ -->
+<section id="policies">
+  <div class="sec-head">
+    <h2>Policies</h2>
+    <span class="tag">Controlled documents</span>
+  </div>
+
+  <p>Summaries below. The full controlled documents are authoritative.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Document</th><th>What it covers</th><th>Reference</th></tr></thead>
+      <tbody>
+        <tr><td>IT Support Ticket &amp; Asset Request Procedure</td><td>How to raise tickets and asset requests in Keka</td><td>DRO-IT-SOP-001 v2.0 &mdash; <span class="ph">[[link]]</span></td></tr>
+        <tr><td>Acceptable Use</td><td>What you can and can't do on company systems and networks</td><td><span class="ph">[[link]]</span></td></tr>
+        <tr><td>Information Security</td><td>Data classification, handling, access control</td><td><span class="ph">[[link]]</span></td></tr>
+        <tr><td>Password &amp; Access</td><td>Password standards, MFA, least privilege, access reviews</td><td><span class="ph">[[link]]</span></td></tr>
+        <tr><td>Endpoint Security</td><td>Encryption, patching, removable media, admin rights</td><td><span class="ph">[[link]]</span></td></tr>
+        <tr><td>Backup &amp; Data Retention</td><td>What is backed up, how often, retention periods</td><td><span class="ph">[[link]]</span></td></tr>
+        <tr><td>Asset Management</td><td>Issue, custody, care, and return of IT assets</td><td><span class="ph">[[link]]</span></td></tr>
+        <tr><td>Incident Reporting</td><td>How and when to report a security incident</td><td><span class="ph">[[link]]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The short version — what matters day to day</h3>
+  <ul class="plain">
+    <li><strong>Your account is yours.</strong> Never share credentials with anyone, including IT.</li>
+    <li><strong>MFA is mandatory</strong> on all company accounts.</li>
+    <li><strong>Removable media is restricted.</strong> USB storage is blocked by policy — use Drive to transfer files.</li>
+    <li><strong>Company data stays on company systems.</strong> No moving work files to personal accounts, personal cloud storage, or personal devices.</li>
+    <li><strong>Keep your device patched.</strong> Don't defer OS updates indefinitely.</li>
+    <li><strong>Lock your device when unattended.</strong> <span class="lit">Win + L</span> or <span class="lit">Ctrl + Cmd + Q</span>.</li>
+    <li><strong>Assets belong to Droisys.</strong> You're responsible for custody and return.</li>
+    <li><strong>Report anything suspicious immediately.</strong></li>
+    <li><strong>Only IT installs software.</strong> No unapproved applications, no unlicensed tools.</li>
+  </ul>
+
+  <h3>Roles and responsibilities</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>Employee / Requester</td><td>Raise complete and accurate requests through Keka; provide additional information when asked; acknowledge asset assignment emails; safeguard assigned assets.</td></tr>
+        <tr><td>Reporting Manager</td><td>Review and action asset requests promptly; confirm business justification; approve or reject with a reason.</td></tr>
+        <tr><td>IT Team</td><td>Triage and resolve support tickets; fulfil approved asset requests subject to availability; maintain the asset register and issue assignment emails.</td></tr>
+        <tr><td>IT Infrastructure &amp; Security</td><td>Own the procedure, maintain Keka helpdesk categories and workflows, review annually.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section id="contacts">
+  <div class="sec-head">
+    <h2>Contacts</h2>
+    <span class="tag">5 sites</span>
+  </div>
+
+  <p>Raise a Keka ticket first — it reaches whoever is available. Use these contacts for on-site physical issues, or when you need someone in person.</p>
+
+  <div class="btn-row">
+    <a class="btn ghost" href="mailto:sysadmin@droisys.com">sysadmin@droisys.com</a>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Site</th><th>IT contact</th><th>Email</th><th>Phone</th><th>On-site hours</th></tr></thead>
+      <tbody>
+        <tr><td>Noida</td><td><span class="ph">[[name]]</span></td><td><span class="ph">[[email]]</span></td><td><span class="ph">[[phone]]</span></td><td><span class="ph">[[hours]]</span></td></tr>
+        <tr><td>Ahmedabad</td><td><span class="ph">[[name]]</span></td><td><span class="ph">[[email]]</span></td><td><span class="ph">[[phone]]</span></td><td><span class="ph">[[hours]]</span></td></tr>
+        <tr><td>Nagpur</td><td><span class="ph">[[name]]</span></td><td><span class="ph">[[email]]</span></td><td><span class="ph">[[phone]]</span></td><td><span class="ph">[[hours]]</span></td></tr>
+        <tr><td>Fremont</td><td><span class="ph">[[name]]</span></td><td><span class="ph">[[email]]</span></td><td><span class="ph">[[phone]]</span></td><td><span class="ph">[[hours]]</span></td></tr>
+        <tr><td>Las Vegas</td><td><span class="ph">[[name]]</span></td><td><span class="ph">[[email]]</span></td><td><span class="ph">[[phone]]</span></td><td><span class="ph">[[hours]]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Escalation runs Level 1 ticket thread in Keka &rarr; Level 2 sysadmin@droisys.com &rarr; Level 3 IT Infrastructure &amp; Security lead, <span class="ph">[[name and email]]</span>.</p>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="sec-head">
+    <h2>FAQ</h2>
+    <span class="tag">Common questions</span>
+  </div>
+
+  <div id="faqlist">
+    <details class="guide"><summary>Where do I raise an IT ticket?</summary><div class="guide-body">
+      <p>In Keka. <span class="path">Me <i>&rsaquo;</i> Helpdesk <i>&rsaquo;</i> My Tickets <i>&rsaquo;</i> + New Ticket</span></p>
+    </div></details>
+
+    <details class="guide"><summary>How do I check the status of my ticket?</summary><div class="guide-body">
+      <p>Double-click the ticket under <strong>My Tickets</strong> in Keka. You'll see current status, comments from IT, and the full activity history.</p>
+    </div></details>
+
+    <details class="guide"><summary>I can't sign in to Keka, so I can't raise a ticket</summary><div class="guide-body">
+      <p>Email <a href="mailto:sysadmin@droisys.com">sysadmin@droisys.com</a> directly.</p>
+    </div></details>
+
+    <details class="guide"><summary>My ticket hasn't had a response</summary><div class="guide-body">
+      <p>Add a comment on the ticket thread first. If there's still nothing, email sysadmin@droisys.com. For business-critical impact, escalate to the IT Infrastructure &amp; Security lead.</p>
+    </div></details>
+
+    <details class="guide"><summary>Should I raise a new ticket if I don't hear back?</summary><div class="guide-body">
+      <p>No. Comment on the existing one. Duplicates split the history and slow everything down.</p>
+    </div></details>
+
+    <details class="guide"><summary>What's the difference between a support ticket and an asset request?</summary><div class="guide-body">
+      <p>A ticket is for something broken or a query. An asset request is for additional hardware you don't currently have. If an item shows on your <strong>Assigned assets</strong> tab but you don't physically have it, that's a ticket — not a request.</p>
+    </div></details>
+
+    <details class="guide"><summary>How long will my asset request take?</summary><div class="guide-body">
+      <p>It goes to your reporting manager first, then to IT for fulfilment subject to availability. If the item isn't in stock, IT will procure it and update you on the expected timeline. Include the date you need it by in your justification.</p>
+    </div></details>
+
+    <details class="guide"><summary>My asset request was rejected</summary><div class="guide-body">
+      <p>Discuss it with your manager before re-submitting. Rejections are usually about justification or specification, both of which are fixable.</p>
+    </div></details>
+
+    <details class="guide"><summary>Do I have to acknowledge the Asset Assignment Email?</summary><div class="guide-body">
+      <p>Yes. That acknowledgement is the formal record of custody in the asset register.</p>
+    </div></details>
+
+    <details class="guide"><summary>Can I use my personal laptop for work?</summary><div class="guide-body">
+      <p><span class="ph">[[State your position clearly — allowed with MDM enrolment, or not permitted.]]</span></p>
+    </div></details>
+
+    <details class="guide"><summary>Can I get admin rights on my laptop?</summary><div class="guide-body">
+      <p>Standard accounts don't have admin rights — a deliberate security control, not an oversight. Genuine role requirements need a ticket with justification and manager approval.</p>
+    </div></details>
+
+    <details class="guide"><summary>I need a USB drive to move files</summary><div class="guide-body">
+      <p>USB storage is blocked by policy. Use Google Drive — faster, tracked, and it doesn't walk out of the building. Genuine exceptions need a ticket with manager approval.</p>
+    </div></details>
+
+    <details class="guide"><summary>Can IT recover a file I deleted?</summary><div class="guide-body">
+      <p>From Drive, likely — check Drive trash first, files stay <span class="ph">[[30]]</span> days. From a laptop's local drive, often not, which is exactly why work files belong in Drive rather than on your desktop. Raise a ticket quickly; recovery windows are limited.</p>
+    </div></details>
+
+    <details class="guide"><summary>I got an email that looks like phishing</summary><div class="guide-body">
+      <p>Don't click, don't reply, don't delete it. Email sysadmin@droisys.com, call <span class="ph">[[IT phone]]</span>, and raise a ticket. If you already clicked or entered credentials, call immediately.</p>
+    </div></details>
+
+    <details class="guide"><summary>I'm travelling to another Droisys office</summary><div class="guide-body">
+      <p>Your laptop and credentials work at any site. Raise a ticket in advance if you need <span class="ph">[[desk booking / access card activation]]</span>.</p>
+    </div></details>
+
+    <details class="guide"><summary>How do I get access to a shared drive or folder?</summary><div class="guide-body">
+      <p>Raise a Keka ticket naming the exact drive or folder, and name the data owner. Access needs owner approval.</p>
+    </div></details>
+
+    <details class="guide"><summary>Who owns my laptop?</summary><div class="guide-body">
+      <p>Droisys Inc. You're responsible for safe custody, appropriate use, and returning it on exit or on request. Report loss, theft, or damage immediately via a ticket.</p>
+    </div></details>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <strong>Droisys Inc. — Internal Use Only.</strong> Do not distribute externally.<br>
+      Procedures on this page are governed by the controlled document below.
+    </div>
+    <div class="doc">
+      DRO-IT-SOP-001 &middot; v2.0<br>
+      Effective 28 July 2026 &middot; Next review 28 July 2027<br>
+      Owner: IT Infrastructure &amp; Security
+    </div>
+  </div>
+</footer>
+
+<script>
+// Guide filter
+(function(){
+  var input=document.getElementById('gfilter');
+  var list=document.getElementById('glist');
+  var count=document.getElementById('gcount');
+  if(!input||!list)return;
+  var guides=[].slice.call(list.querySelectorAll('details.guide'));
+
+  function update(){
+    var q=input.value.trim().toLowerCase();
+    var shown=0;
+    guides.forEach(function(g){
+      var match=!q||g.textContent.toLowerCase().indexOf(q)>-1;
+      g.hidden=!match;
+      if(match){shown++;}
+      if(q&&match){g.open=true;}
+      if(!q){g.open=false;}
+    });
+    count.textContent=q?shown+' of '+guides.length+' guides':guides.length+' guides';
+  }
+  input.addEventListener('input',update);
+  update();
+})();
+
+// Nav active state on scroll
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var sections=links.map(function(l){return document.querySelector(l.getAttribute('href'));}).filter(Boolean);
+  if(!('IntersectionObserver' in window)||!sections.length)return;
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      links.forEach(function(l){
+        l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id);
+      });
+    });
+  },{rootMargin:'-88px 0px -70% 0px',threshold:0});
+
+  sections.forEach(function(s){io.observe(s);});
+})();
+</script>
+
+</body>
+</html>
